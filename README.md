@@ -78,11 +78,16 @@ modern, recommended way to install CLI tools.
    # After running ensurepath, open a new terminal so the PATH change takes effect.
    ```
 
-2. Install stream-deck-profile-sync:
+2. Install stream-deck-profile-sync (specify the version):
 
    ```bash
-   pipx install git+https://github.com/dominik-ba/stream-deck-profile-sync.git
+   pipx install git+https://github.com/dominik-ba/stream-deck-profile-sync.git@v0.3.0
    ```
+
+  - If you use this for testing, you need to use the main or respective development branch and force a reinstallation as the version of the module probably did not change yet:
+    ```bash
+    pipx install --force git+https://github.com/dominik-ba/stream-deck-profile-sync.git
+    ```
 
 3. Verify the installation:
 
@@ -186,6 +191,7 @@ Options:
   -p, --profiles-dir PATH  Stream Deck profiles directory (auto-detected)
   --plugins-dir PATH       Stream Deck plugins directory (auto-detected)
   --no-plugins             Skip syncing plugins
+  --exclude PATTERN        Extra filename pattern to exclude (repeatable)
 ```
 
 ---
@@ -223,6 +229,7 @@ Options:
   -p, --profiles-dir PATH  Stream Deck profiles directory (auto-detected)
   --plugins-dir PATH       Stream Deck plugins directory (auto-detected)
   --no-plugins             Skip comparing plugins
+  --exclude PATTERN        Extra filename pattern to exclude (repeatable)
 ```
 
 Example output:
@@ -421,6 +428,11 @@ loop when both directions are active on the same machine.
 - **State tracking** – after every push, a `.stream-deck-sync-state.json` file
   is written to the sync directory. It records the timestamp and MD5 hash of
   every synced file so the `status` command can show exactly what has changed.
+- **File exclusions** – runtime-only files are excluded from syncing and status
+  comparisons by default.  Currently `*.log` files (e.g. `pluginlog.log` that
+  Stream Deck plugins write continuously) are excluded so they never appear as
+  "Modified" after a clean push.  Use `--exclude PATTERN` on `push` or `status`
+  to add further patterns on top of the built-in defaults.
 - **Backups** – `pull` always creates timestamped backup folders next to your
   profiles and plugins directories before overwriting anything (disable with
   `--no-backup`).

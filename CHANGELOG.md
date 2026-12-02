@@ -25,6 +25,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `stream_deck_sync.watcher` module with the public `watch()` function and
   internal `_DebounceTimer` / `_WatchState` helpers.
 
+## [0.3.0] - 2026-03-19
+
+### Added
+
+- `*.log` files are now excluded from syncing and status comparisons by
+  default.  Stream Deck plugin log files (e.g. `pluginlog.log`) are generated
+  at runtime and differ between machines, so tracking them caused false
+  "Modified" reports in `status` after a clean `push`.
+- New `--exclude PATTERN` option on `push` and `status` commands.  The option
+  may be specified multiple times to add filename patterns (glob-style, matched
+  against the file name only) on top of the built-in `*.log` default.
+
 ## [0.2.0] - 2026-03-18
 
 ### Changed
@@ -55,6 +67,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--sync-dir`, `--profiles-dir`, and `--plugins-dir` override options on all
   commands.
 
-[Unreleased]: https://github.com/dominik-ba/stream-deck-profile-sync/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/dominik-ba/stream-deck-profile-sync/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/dominik-ba/stream-deck-profile-sync/releases/tag/v0.1.0
+## Comparisons
+
+- [Unreleased](https://github.com/dominik-ba/stream-deck-profile-sync/compare/0.3.0...HEAD)
+- [0.3.0](https://github.com/dominik-ba/stream-deck-profile-sync/compare/0.2.0...0.3.0)
+- [0.2.0](https://github.com/dominik-ba/stream-deck-profile-sync/compare/0.1.0...0.2.0)
+- [0.1.0](https://github.com/dominik-ba/stream-deck-profile-sync/releases/tag/0.1.0)
